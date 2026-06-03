@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# databases & local data
+data/
+*.db
+*.sqlite3
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
