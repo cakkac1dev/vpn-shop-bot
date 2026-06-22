@@ -1,85 +1,85 @@
 # 🛡️ VPN Shop Bot
 
-A Telegram store bot that sells VPN subscriptions end-to-end: catalog, payments
-(manual SBP + crypto), automatic VLESS config / subscription delivery, a referral
-program, reminders, and a separate **admin bot** for managing orders and broadcasts.
+Telegram-бот-магазин, который продаёт VPN-подписки от и до: каталог, оплата
+(ручной СБП + крипта), автоматическая выдача VLESS-конфигов / подписок, реферальная
+программа, напоминания и отдельный **админ-бот** для управления заказами и рассылками.
 
-> Personal project built with **aiogram 3**. Demonstrates a full async bot:
-> FSM flows, SQLite persistence, payment integrations and an admin panel.
+> Личный проект на **aiogram 3**. Демонстрирует полноценного асинхронного бота:
+> FSM-сценарии, хранение в SQLite, интеграции оплаты и админ-панель.
 
-## ✨ Features
+## ✨ Возможности
 
-- 🛒 **Storefront** — tariff catalog with dynamic pricing
-- 💳 **Payments** — manual (SBP / card) confirmation flow **+ crypto** via CryptoPay (`@CryptoBot`)
-- 🔑 **Auto-delivery** — generates `vless://` links and subscription URLs from Xray configs
-- 🎁 **Referral program** — bonus days for invited users
-- ⏰ **Reminders & timeouts** — order expiry, subscription renewal nudges
-- 🌐 **i18n** — multi-language strings
-- 🛠️ **Admin bot** (separate process) — orders, manual confirmations, broadcasts
-- 💾 **SQLite** via `aiosqlite` (fully async)
+- 🛒 **Витрина** — каталог тарифов с динамическим ценообразованием
+- 💳 **Оплата** — ручное подтверждение (СБП / карта) **+ крипта** через CryptoPay (`@CryptoBot`)
+- 🔑 **Авто-выдача** — генерирует `vless://`-ссылки и URL подписок из конфигов Xray
+- 🎁 **Реферальная программа** — бонусные дни за приглашённых пользователей
+- ⏰ **Напоминания и таймауты** — истечение заказа, напоминания о продлении подписки
+- 🌐 **i18n** — мультиязычные строки
+- 🛠️ **Админ-бот** (отдельный процесс) — заказы, ручные подтверждения, рассылки
+- 💾 **SQLite** через `aiosqlite` (полностью асинхронно)
 
-## 🧱 Tech stack
+## 🧱 Стек
 
-| Area | Tech |
+| Область | Технология |
 |------|------|
-| Framework | [aiogram 3](https://docs.aiogram.dev/) (async) |
-| Storage | SQLite (`aiosqlite`) |
-| Payments | CryptoPay API + manual flow |
-| Config | `.env` via `python-dotenv` |
+| Фреймворк | [aiogram 3](https://docs.aiogram.dev/) (async) |
+| Хранилище | SQLite (`aiosqlite`) |
+| Оплата | CryptoPay API + ручной поток |
+| Конфиг | `.env` через `python-dotenv` |
 | HTTP | `aiohttp` |
 
-## 🚀 Getting started
+## 🚀 Быстрый старт
 
 ```bash
-# 1. install dependencies
+# 1. установить зависимости
 pip install -r requirements.txt
 
-# 2. configure
+# 2. настроить
 cp .env.example .env
-# then fill in your tokens (see below)
+# затем впиши свои токены (см. ниже)
 
-# 3. run BOTH bots (shop + admin) together
+# 3. запустить ОБА бота (магазин + админ) вместе
 python run_all.py
 
-# ...or run them separately
-python bot.py          # customer-facing shop bot
-python admin_bot.py    # admin bot
+# ...или по отдельности
+python bot.py          # бот-магазин для клиентов
+python admin_bot.py    # админ-бот
 ```
 
-### Configuration (`.env`)
+### Настройка (`.env`)
 
-| Variable | What it is |
+| Переменная | Что это |
 |----------|-----------|
-| `BOT_TOKEN` | Shop bot token from [@BotFather](https://t.me/BotFather) |
-| `ADMIN_BOT_TOKEN` | Admin bot token from @BotFather |
-| `ADMIN_IDS` | Comma-separated Telegram IDs with admin rights |
-| `PAYMENT_DETAILS` | Manual payment info shown to buyers |
-| `SUPPORT_USERNAME` | Support contact |
-| `CRYPTO_BOT_TOKEN` | CryptoPay app token (`@CryptoBot` → `/pay` → Create App) |
-| `CRYPTO_ASSET` / `CRYPTO_RUB_RATE` | Crypto asset and RUB conversion rate |
-| `REFERRAL_BONUS_DAYS` | Bonus days per referral |
+| `BOT_TOKEN` | Токен бота-магазина от [@BotFather](https://t.me/BotFather) |
+| `ADMIN_BOT_TOKEN` | Токен админ-бота от @BotFather |
+| `ADMIN_IDS` | Telegram ID администраторов через запятую |
+| `PAYMENT_DETAILS` | Реквизиты для ручной оплаты, показываемые покупателям |
+| `SUPPORT_USERNAME` | Контакт поддержки |
+| `CRYPTO_BOT_TOKEN` | Токен приложения CryptoPay (`@CryptoBot` → `/pay` → Create App) |
+| `CRYPTO_ASSET` / `CRYPTO_RUB_RATE` | Крипто-актив и курс к рублю |
+| `REFERRAL_BONUS_DAYS` | Бонусные дни за реферала |
 
-All values are placeholders in `.env.example` — **never commit your real `.env`**.
+В `.env.example` все значения — заглушки. **Никогда не коммить свой настоящий `.env`.**
 
-## 📁 Project layout
+## 📁 Структура проекта
 
 ```
 vpn-shop-bot/
-├── run_all.py          # launches shop + admin bots together
-├── bot.py              # customer-facing shop bot entrypoint
-├── admin_bot.py        # admin bot entrypoint
-├── config.py           # loads settings from .env
-├── database.py         # async SQLite layer
-├── pricing.py          # tariff pricing
-├── crypto_checker.py   # CryptoPay polling/verification
-├── order_timeouts.py   # order expiry handling
-├── reminders.py        # renewal reminders
-├── handlers/           # user flows (payments, support, faq)
-├── admin_app/          # admin bot routers, states, keyboards
-└── utils/              # vless_tools, subscription, i18n, notify, branding
+├── run_all.py          # запускает магазин + админ-бот вместе
+├── bot.py              # точка входа бота-магазина
+├── admin_bot.py        # точка входа админ-бота
+├── config.py           # загружает настройки из .env
+├── database.py         # асинхронный слой SQLite
+├── pricing.py          # ценообразование тарифов
+├── crypto_checker.py   # опрос/проверка платежей CryptoPay
+├── order_timeouts.py   # обработка истечения заказов
+├── reminders.py        # напоминания о продлении
+├── handlers/           # сценарии пользователя (оплата, поддержка, FAQ)
+├── admin_app/          # роутеры, состояния и клавиатуры админ-бота
+└── utils/              # vless_tools, подписки, i18n, уведомления, брендинг
 ```
 
-## ⚖️ Disclaimer
+## ⚖️ Дисклеймер
 
-Educational / personal project. Provided as-is; comply with the laws and the
-Telegram / payment-provider terms in your jurisdiction.
+Образовательный / личный проект. Предоставляется «как есть»; соблюдай законы и
+условия Telegram / платёжных провайдеров в своей юрисдикции.
